@@ -41,28 +41,6 @@ alias cdd="cd $HOME/Downloads"
 alias icloud="cd /Users/martin.cox/Library/Mobile\ Documents/com\~apple\~CloudDocs"
 alias installbrew='/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
 
-# Jamf 400 Course Aliases
-alias s3list="aws s3 ls s3://jamf-400-course/amer/8/ --profile jamftraining"
-
-s3upload() {
-  local filePath="$1"
-  local contentType="${2:-application/zip}"
-  aws s3 cp "$filePath" s3://jamf-400-course/amer/8/ --profile jamftraining --content-type "$contentType"
-  echo "URL: https://jamf-400-course.s3.us-east-2.amazonaws.com/amer/8/$filePath"
-  echo -n "Checksum: "
-  curl -s "https://jamf-400-course.s3.us-east-2.amazonaws.com/amer/8/$filePath" | sha256
-}
-
-s3url() {
-  local filePath="$1"
-  echo "https://jamf-400-course.s3.us-east-2.amazonaws.com/amer/8/$filePath"
-}
-
-s3checksum() {
-  local filePath="$1"
-  curl -s "https://jamf-400-course.s3.us-east-2.amazonaws.com/amer/8/$filePath" | sha256
-}
-
 # Functions
 
 # Get bundle ID of app from path
