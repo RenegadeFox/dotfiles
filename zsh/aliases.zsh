@@ -16,9 +16,7 @@ aliases() {
     "cropVideo"   "Run ffmpeg video cropping script"
     "cdd"         "cd directly into the ~/Downloads/ folder"
     "icloud"      "cd directly into the iCloud Documents folder"
-    "s3list"      "Jamf 400: List files on the AWS S3 bucket"
-    "s3upload"    "Jamf 400: Upload the provided file to the S3 bucket"
-    "s3checksum"  "Jamf 400: Get the sha256 checksum of the specified file from the S3 bucket"
+    "installbrew" "Run the brew installation"
     "aliases"     "Show this list"
   )
 
@@ -41,6 +39,7 @@ alias df-regen='sed "s|__DOTFILES_PATH__|$DOTFILES|g" "$DOTFILES/zsh/zshrc" > "$
 alias cropVideo="bash $HOME/dev/Finn/cropAndConvertVideo.sh"
 alias cdd="cd $HOME/Downloads"
 alias icloud="cd /Users/martin.cox/Library/Mobile\ Documents/com\~apple\~CloudDocs"
+alias installbrew='/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
 
 # Jamf 400 Course Aliases
 alias s3list="aws s3 ls s3://jamf-400-course/amer/8/ --profile jamftraining"
