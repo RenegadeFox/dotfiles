@@ -16,7 +16,11 @@ aliases() {
     "cropVideo"   "Run ffmpeg video cropping script"
     "cdd"         "cd directly into the ~/Downloads/ folder"
     "icloud"      "cd directly into the iCloud Documents folder"
+<<<<<<< Updated upstream
     "installbrew" "Run the brew installation"
+=======
+    "update-ssh"  "Fetch the current IPv4 from Jamf Pro for the test Mac and update the SSH config with it"
+>>>>>>> Stashed changes
     "aliases"     "Show this list"
   )
 
@@ -33,15 +37,57 @@ alias cll="clear;list_directory_contents"
 alias ll="list_directory_contents"
 alias df-update="update_dotfiles"
 alias df-reinstall="reinstall_dotfiles"
-alias update-ssh="zsh $jamf_path/API\ Scripts/updateSSH.sh"
+alias update-ssh="zsh $jamf_path/internal_only/update_ssh_config.sh"
 # Regenerate zshrc from template and reload
 alias df-regen='sed "s|__DOTFILES_PATH__|$DOTFILES|g" "$DOTFILES/zsh/zshrc" > "$DOTFILES/zsh/zshrc.generated" && exec zsh'
 alias cropVideo="bash $HOME/dev/Finn/cropAndConvertVideo.sh"
 alias cdd="cd $HOME/Downloads"
 alias icloud="cd /Users/martin.cox/Library/Mobile\ Documents/com\~apple\~CloudDocs"
+<<<<<<< Updated upstream
 alias installbrew='/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+=======
+alias jpurl="zsh $jamf_path/internal_only/check_jamfcloud_url.zsh"
+>>>>>>> Stashed changes
 
 # Functions
+
+# List all available hosts from the ~/.ssh/config file
+sshhosts() {
+  local sshConfig="$HOME/.ssh/config"
+
+  # Output the SSH hosts from the config file
+  awk '/^Host [a-zA-Z0-9_\-]*$/ { print $NF }' "${sshConfig}"
+}
+
+# Check with a host and ssh into it when it's available
+waitssh() {
+  # Hostname as it's listed in the ~/.ssh/config file
+  local hostName=${1}
+  local ipAddress
+
+  # Guard: Drop out if no hostName is provided
+  [[ -z ${hostName} ]] && { 
+    print -u2 -- "Usage: waitssh <hostName>";
+    print -P -- "\n%BAvailable Hosts:%b";
+    sshhosts;
+    return 1;
+   }
+
+  # Get the IP from the ~/.ssh/config file for the provided hostName, but drop out if not found
+  ipAddress=$(grep "${hostName}" -A1 "$HOME/.ssh/config" | awk '/HostName/ { print $NF }') || { 
+    print -u2 -- "hostName '${hostName}' not found in ~/.ssh/config";
+    return 1
+  }
+
+  until nc -z -G 2 ${ipAddress} 22 2>/dev/null; do
+    print -- "Host: '${ipAddress}' not available..."
+    sleep 2
+  done
+
+  print -- "✅ Host is online. Connecting now..."
+  ssh ${hostName}
+}
+
 
 # Get bundle ID of app from path
 bundleid() {
