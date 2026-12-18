@@ -16,11 +16,8 @@ aliases() {
     "cropVideo"   "Run ffmpeg video cropping script"
     "cdd"         "cd directly into the ~/Downloads/ folder"
     "icloud"      "cd directly into the iCloud Documents folder"
-<<<<<<< Updated upstream
     "installbrew" "Run the brew installation"
-=======
     "update-ssh"  "Fetch the current IPv4 from Jamf Pro for the test Mac and update the SSH config with it"
->>>>>>> Stashed changes
     "aliases"     "Show this list"
   )
 
@@ -43,11 +40,8 @@ alias df-regen='sed "s|__DOTFILES_PATH__|$DOTFILES|g" "$DOTFILES/zsh/zshrc" > "$
 alias cropVideo="bash $HOME/dev/Finn/cropAndConvertVideo.sh"
 alias cdd="cd $HOME/Downloads"
 alias icloud="cd /Users/martin.cox/Library/Mobile\ Documents/com\~apple\~CloudDocs"
-<<<<<<< Updated upstream
 alias installbrew='/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
-=======
 alias jpurl="zsh $jamf_path/internal_only/check_jamfcloud_url.zsh"
->>>>>>> Stashed changes
 
 # Functions
 
