@@ -30,7 +30,7 @@ aliases() {
 }
 
 alias c="clear"
-alias cll="clear;list_directory_contents"
+alias cll="clear;list_directory_contents $@"
 alias ll="list_directory_contents"
 alias df-update="update_dotfiles"
 alias df-reinstall="reinstall_dotfiles"
@@ -95,6 +95,7 @@ cdl() {
   local target_dir="${1:-$HOME}"
 
   if builtin cd "$target_dir"; then
+    clear
     list_directory_contents
   fi
 }
@@ -106,10 +107,17 @@ list_directory_contents() {
   # If exa is installed, use it
   if command -v eza >/dev/null 2>&1; then
     # List contents using exa
-    eza -lha --color=always --group-directories-first --no-filesize --no-time
+    eza -lha \
+      --color=always \
+      --group-directories-first \
+      --no-filesize \
+      --no-time \
+      --octal-permissions \
+      --no-permissions \
+      "$@"
   else
     # List contents using ls
-    ls -la --color=always
+    ls -la --color=always "$@"
   fi
 }
 
