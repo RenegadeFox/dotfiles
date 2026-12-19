@@ -1,0 +1,3 @@
+# Ensure the username is always shown
+[username]
+show_always = true
